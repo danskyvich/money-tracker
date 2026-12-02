@@ -63,6 +63,6 @@ For reCAPTCHA v3:
 
 ## Roadmap
 
-- [] UI improvements (website-wide)
-- [] Updating the codebase using more efficient methods
+- [ ] UI improvements (website-wide)
+- [ ] Updating the codebase using more efficient methods
 
