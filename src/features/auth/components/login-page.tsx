@@ -11,6 +11,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import ErrorModal from "@/components/layout/error-modal";
 import Spinner from "@/components/layout/spinner";
+import { startTransition } from "react";
 
 const GoogleIcon = (
   props: React.SVGProps<SVGSVGElement>,
@@ -102,7 +103,7 @@ export default function LoginPage() {
         </header>
 
         {/* Main */}
-        <form className="my-5" action={formAction}>
+        <form className="mt-5 mb-3" action={formAction}>
           <Input
             register={register}
             label="Email"
@@ -135,6 +136,25 @@ export default function LoginPage() {
             </button>
           </div>
         </form>
+
+        {/* Try demo */}
+        <div className="flex flex-col w-full gap-2 mb-5">
+          <button
+            className={`${pending && ""} border border-(--color-brand-green) text-sm font-sans py-2 rounded-lg items-center justify-center hover:bg-(--color-brand-green)/50 cursor-pointer active:bg-(--color-brand-green)`}
+            onClick={() =>
+              startTransition(async () => {
+                
+                const res = await signInDemo();
+                if (res && !res.success) setDemoError(res.error);
+              })
+            }
+            type="button"
+            disabled={pending}
+          >
+            {pending ? <Spinner /> : "Try demo"}
+          </button>
+          { demoError && <p className="text-red-400 font-sans text-sm">{demoError}</p>}
+        </div>
 
         {/* --- or --- */}
         <div className="relative flex text-center items-center ">
