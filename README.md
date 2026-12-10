@@ -61,3 +61,8 @@ For reCAPTCHA v3:
 
 [MIT](https://choosealicense.com/licenses/mit/)
 
+## Roadmap
+
+- [ ] UI improvements (website-wide)
+- [ ] Updating the codebase using more efficient methods
+

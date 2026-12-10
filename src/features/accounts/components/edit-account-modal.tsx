@@ -128,6 +128,7 @@ export default function EditAccountModal({
             </p>
             <X
               size={15}
+              aria-label="close"
               className="cursor-pointer"
               onClick={() => onCancel()}
             />
@@ -141,6 +142,7 @@ export default function EditAccountModal({
             <input
               id="name"
               name="name"
+              data-cy="name-input"
               className="flex border border-(--color-border-strong) w-full h-fit py-1 px-3 rounded-lg text-[0.8rem] focus:outline-(--color-brand-green) focus:outline-1"
               value={formValues?.name}
               onChange={handleChange}
@@ -152,6 +154,7 @@ export default function EditAccountModal({
               className="flex border border-(--color-border-strong) w-full h-fit py-1 px-2 rounded-lg text-[0.8rem] focus:outline-(--color-brand-green) focus:outline-1"
               id="category_id"
               name="category"
+              data-cy="account-type"
               onChange={handleChange}
               value={formValues.category ?? ""}
             >
@@ -171,6 +174,7 @@ export default function EditAccountModal({
             <textarea
               id="description"
               name="description"
+              data-cy="description"
               className="flex w-full h-full border border-(--color-border-strong) rounded-lg px-3 py-1 text-[0.8rem] focus:outline-(--color-brand-green) focus:outline-1"
               value={formValues.description ?? ""}
               onChange={handleChange}
@@ -189,6 +193,8 @@ export default function EditAccountModal({
               className={`${process && "bg-slate-500 hover:bg-slate-500 active:bg-slate-500"} flex w-full rounded-lg bg-(--color-brand-green) hover:bg-emerald-600 active:bg-emerald-700 items-center justify-center py-1 text-[0.8rem] cursor-pointer transition-all duration-100 focus:outline-(--color-brand-green) focus:outline-1`}
               onClick={handleUpdateAccountChanges}
               disabled={process}
+              aria-label="edit-account"
+              data-cy="edit-account"
             >
               {process ? <Spinner /> : <p>Save changes</p>}
             </button>

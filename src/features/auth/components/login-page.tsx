@@ -5,13 +5,13 @@ import Input from "@/components/layout/Input";
 import { LoginFormData, loginSchema } from "../../../lib/schemas/LoginSchema";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { MailIcon } from "lucide-react";
-import { useActionState, useEffect, useState } from "react";
+import { startTransition, useActionState, useEffect, useState } from "react";
 import {generalSignIn, signInWithFacebook, signInWithGoogle} from "@/lib/supabase/actions/auth";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useGoogleReCaptcha } from "react-google-recaptcha-v3";
 import ErrorModal from "@/components/layout/error-modal";
 import Spinner from "@/components/layout/spinner";
-import { startTransition } from "react";
+import { signInDemo } from "../actions";
 
 const GoogleIcon = (
   props: React.SVGProps<SVGSVGElement>,
@@ -46,10 +46,10 @@ const FacebookIcon = (
 export default function LoginPage() {
 
   // states
-  const [rememberMe, setRememberMe] = useState(false);
   const router = useRouter();
   const { executeRecaptcha } = useGoogleReCaptcha();
   const error = useSearchParams().get("error");
+  const [demoError, setDemoError] = useState<string>("");
 
   // loginAction from lib/auth/actions.ts
   const [state, formAction, pending] = useActionState(
@@ -107,6 +107,7 @@ export default function LoginPage() {
           <Input
             register={register}
             label="Email"
+            data-cy="email-input"
             placeholder="Enter your email address"
             id="email"
             icon={<MailIcon size={13} />}
@@ -114,7 +115,6 @@ export default function LoginPage() {
             name="email"
             required
           />
-
 
           {/* Error */}
           {state?.error && (
@@ -124,6 +124,7 @@ export default function LoginPage() {
           <div className="flex w-full flex-col h-fit gap-4">
             <button
               disabled={pending}
+              data-cy="login-button"
               className={`${pending && "cursor-none active:emerald-800 bg-gray-500 py-2"} flex items-center justify-center text-center w-full text-white text-[0.9rem] mt-10 bg-(--color-brand-green) rounded-xl py-2 cursor-pointer hover:bg-emerald-700 active:bg-emerald-800 transition-all duration-100`}
             >
               {pending ? (
@@ -140,7 +141,7 @@ export default function LoginPage() {
         {/* Try demo */}
         <div className="flex flex-col w-full gap-2 mb-5">
           <button
-            className={`${pending && ""} border border-(--color-brand-green) text-sm font-sans py-2 rounded-lg items-center justify-center hover:bg-(--color-brand-green)/50 cursor-pointer active:bg-(--color-brand-green)`}
+            className={`${pending && ""} border border-(--color-brand-green) text-sm font-sans py-2 rounded-lg hover:bg-(--color-brand-green)/50 cursor-pointer active:bg-(--color-brand-green)`}
             onClick={() =>
               startTransition(async () => {
                 

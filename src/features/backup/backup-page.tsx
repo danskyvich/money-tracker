@@ -29,24 +29,28 @@ export default function BackupPage() {
         value: "Export as a JSON file",
         icon: <MoveUpRight size={15} />,
         onClick: () => setActiveItem("json"),
+        context: "export-json"
       },
       {
         item: "Export data to Excel",
-        value: "Export data as a CSV file",
+        value: "Export as a CSV file",
         icon: <MoveUpRight size={15} />,
         onClick: () => setActiveItem("csv"),
+        context: "export-csv"
       },
       {
         item: "Import from an Excel file",
         value: "Import a CSV file",
         icon: <MoveDownLeft size={15} />,
         onClick: () => setActiveItem("csv-import"),
+        context: "import-csv"
       },
       {
         item: "Import from a JSON file",
         value: "Import a JSON file",
         icon: <MoveDownLeft size={15} />,
         onClick: () => setActiveItem("json-import"),
+        context: "import-json"
       },
     ];
 
@@ -96,6 +100,7 @@ export default function BackupPage() {
       }
     }
 
+    // Import from JSON
     const handleImportFromJSON = async (e: React.ChangeEvent<HTMLInputElement>) => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -111,6 +116,7 @@ export default function BackupPage() {
         await ImportFromJSON(parsed);
         setActiveItem(null);
       } catch (err) {
+        console.log("Import failed: ", err);
         setExportError(String(err));
         setLoading(false);
       } finally {
@@ -118,6 +124,7 @@ export default function BackupPage() {
       }
     }
 
+    // Import from CSV
     const handleImportFromCSV = async (e: React.ChangeEvent<HTMLInputElement>) => {
       const file = e.target.files?.[0];
       if (!file) return;
@@ -148,6 +155,7 @@ export default function BackupPage() {
         {exportError && <ErrorModal message={exportError} />}
         {activeItem && (
           <div className="fixed inset-0 z-50 bg-black/50 flex w-full h-full items-center justify-center">
+            
             {/* Export to CSV */}
             {activeItem === "csv" && (
               <Modal
@@ -170,6 +178,8 @@ export default function BackupPage() {
                   <div className="flex w-full items-center gap-2">
                     <input
                       type="date"
+                      aria-label="from-date"
+                      data-cy="from-date"
                       value={dates.startDate || dateNow}
                       disabled={exportAllData}
                       onChange={(e) =>
@@ -183,6 +193,8 @@ export default function BackupPage() {
                     <ArrowRight size={15} />
                     <input
                       type="date"
+                      aria-label="to-date"
+                      data-cy="to-date"
                       value={dates.endDate || dateNow}
                       onChange={(e) =>
                         setDates((prev) => ({
@@ -199,6 +211,8 @@ export default function BackupPage() {
                     <input
                       id="allData"
                       type="checkbox"
+                      data-cy="all-dates"
+                      aria-label="export-all"
                       checked={exportAllData}
                       onChange={(e) => setExportAllData((prev) => !prev)}
                       className="border border-(--color-border-default) rounded-md cursor-pointer"
@@ -230,6 +244,8 @@ export default function BackupPage() {
                   <div className="flex w-full items-center gap-2">
                     <input
                       type="date"
+                      aria-label="from-date"
+                      data-cy="from-date"
                       value={dates.startDate || dateNow}
                       disabled={exportAllData}
                       onChange={(e) =>
@@ -243,6 +259,8 @@ export default function BackupPage() {
                     <ArrowRight size={15} />
                     <input
                       type="date"
+                      aria-label="to-date"
+                      data-cy="to-date"
                       value={dates.endDate || dateNow}
                       onChange={(e) =>
                         setDates((prev) => ({
@@ -259,6 +277,8 @@ export default function BackupPage() {
                     <input
                       id="allData"
                       type="checkbox"
+                      data-cy="all-dates"
+                      aria-label="export-all"
                       checked={exportAllData}
                       onChange={(e) => setExportAllData((prev) => !prev)}
                       className="border border-(--color-border-default) rounded-md cursor-pointer"
@@ -284,7 +304,9 @@ export default function BackupPage() {
                 <input
                   onChange={handleImportFromJSON}
                   accept=".json"
+                  data-cy="file-input"
                   type="file"
+                  aria-label="json-import"
                   className="flex w-full h-fit border border-(--color-border-subtle) cursor-pointer hover:bg-(--color-bg-subtle) rounded-lg px-3 py-1"
                 />
               </Modal>
@@ -305,6 +327,8 @@ export default function BackupPage() {
                 <input
                   onChange={handleImportFromCSV}
                   type="file"
+                  data-cy="file-input"
+                  aria-label="csv-import"
                   accept=".zip"
                   className="flex w-full h-fit border border-(--color-border-subtle) cursor-pointer hover:bg-(--color-bg-subtle) rounded-lg px-3 py-1"
                   />
@@ -324,7 +348,9 @@ export default function BackupPage() {
 
                 <button
                   className="flex w-fit h-fit cursor-pointer ring ring-inset ring-(--color-brand-green) items-center justify-center active:bg-emerald-600 active:text-white whitespace-nowrap rounded-lg gap-1 justify-self-end shadow-md px-4 md:px-5 py-2 hover:bg-(--color-brand-green) hover:text-white text-[0.9rem]"
+                  aria-label={`${item.value} button`}
                   onClick={item.onClick}
+                  data-cy={`${item.context}`}
                 >
                   {item.icon}
                   <p className="hidden md:block text-[0.65rem] md:text-sm">{item.value}</p>
